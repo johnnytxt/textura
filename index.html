@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>STUK MODS</title>
+
+<style>
+
+body{
+background:#0b0b0b;
+font-family:Arial;
+color:white;
+margin:0;
+}
+
+header{
+background:black;
+padding:20px;
+text-align:center;
+border-bottom:3px solid red;
+}
+
+#search{
+width:90%;
+max-width:400px;
+padding:10px;
+border-radius:6px;
+border:none;
+margin-top:10px;
+}
+
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+padding:20px;
+max-width:1000px;
+margin:auto;
+}
+
+.card{
+background:#111;
+border-radius:10px;
+overflow:hidden;
+text-align:center;
+border:1px solid #222;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.03);
+border:1px solid red;
+}
+
+.card img{
+width:100%;
+}
+
+.card h3{
+padding:10px;
+}
+
+button{
+background:red;
+border:none;
+color:white;
+padding:10px 20px;
+margin-bottom:15px;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff2b2b;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>STUK MODS</h1>
+
+<input type="text" id="search" placeholder="Pesquisar mod...">
+
+</header>
+
+<div class="container" id="mods">
+
+<div class="card">
+<img src="img/mod1.jpg">
+<h3>Skin Alok</h3>
+<a href="https://mediafire.com/mod1">
+<button>Download</button>
+</a>
+</div>
+
+<div class="card">
+<img src="img/mod2.jpg">
+<h3>Emote LV100</h3>
+<a href="https://mediafire.com/mod2">
+<button>Download</button>
+</a>
+</div>
+
+<div class="card">
+<img src="img/mod3.jpg">
+<h3>Pacote de Texturas</h3>
+<a href="https://mediafire.com/mod3">
+<button>Download</button>
+</a>
+</div>
+
+</div>
+
+<script>
+
+const search = document.getElementById("search");
+const cards = document.querySelectorAll(".card");
+
+search.addEventListener("keyup", function(){
+
+let text = search.value.toLowerCase();
+
+cards.forEach(card =>{
+
+let title = card.innerText.toLowerCase();
+
+if(title.includes(text)){
+card.style.display="block";
+}else{
+card.style.display="none";
+}
+
+})
+
+});
+
+</script>
+
+</body>
+</html>
